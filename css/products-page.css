@@ -499,3 +499,148 @@
   .pd-info { padding: 28px 22px 32px; }
   .pd-inquiry-btn { width: 100%; justify-content: center; }
 }
+
+/* ─── PRICE NOTICE POPUP ─────────────────────── */
+#price-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#price-notice.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.pn-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.pn-box {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.45);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+#price-notice.active .pn-box {
+  transform: translateY(0) scale(1);
+}
+
+.pn-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.08);
+  color: #1A1F2B;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pn-close:hover {
+  background: var(--c-red);
+  color: #fff;
+}
+
+.pn-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  background: rgba(215,43,43,0.08);
+  border: 1px solid rgba(215,43,43,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pn-icon svg {
+  width: 26px;
+  height: 26px;
+  color: var(--c-red);
+}
+
+.pn-title {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: #1A1F2B;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.pn-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4A5568;
+}
+
+/* Nepali block uses a Devanagari-friendly font */
+.pn-nepali .pn-title,
+.pn-nepali .pn-text {
+  font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif;
+}
+.pn-nepali .pn-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pn-divider {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c-red), var(--c-blue));
+  border-radius: 2px;
+  margin: 22px auto;
+}
+
+.pn-btn {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--c-red);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Noto Sans Devanagari', var(--f-body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(215,43,43,0.3);
+}
+.pn-btn:hover {
+  background: var(--c-red-hi);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(215,43,43,0.4);
+}
+
+@media (max-width: 520px) {
+  .pn-box { padding: 36px 22px 26px; border-radius: 12px; }
+  .pn-title { font-size: 19px; }
+  .pn-text { font-size: 14px; }
+}
